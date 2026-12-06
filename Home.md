@@ -9,13 +9,14 @@ Copy an image in Chrome, Edge or Firefox, right-click, done. The file is `clipbo
 
 ## Pages
 
-- [[Installation]]: install, update, move, uninstall
-- [[Usage]]: the menu and the command line, file names and formats
-- [[Clipboard formats]]: what each program puts on the clipboard and what gets saved
-- [[How it works]]: the registry keys, the windowless command line, every flag explained
-- [[Troubleshooting]]
-- [[FAQ]]
-- [[Development]]: tests, conventions, releasing
+- [Getting started](Getting-Started): new to this? Start here
+- [Installation](Installation): install, update, move, uninstall
+- [Usage](Usage): the menu and the command line, file names and formats
+- [Clipboard formats](Clipboard-formats): what each program puts on the clipboard and what gets saved
+- [How it works](How-it-works): the registry keys, the windowless command line, every flag explained
+- [Troubleshooting](Troubleshooting)
+- [FAQ](FAQ)
+- [Development](Development): tests, conventions, releasing
 
 Current version: **0.2.0** ([changelog](https://github.com/m4bwav/paste-image-file/blob/main/CHANGELOG.md)).
 

@@ -1,5 +1,3 @@
-# How it works
-
 ## The two scripts
 
 - `src/Save-ClipboardImage.ps1` reads the clipboard and writes a file. It works on its own from any PowerShell prompt.
@@ -24,12 +22,12 @@ Each key has a default value (the menu text), an `Icon` value (PowerShell's icon
     -File "%LOCALAPPDATA%\paste-image-file\Save-ClipboardImage.ps1" -Path "%1." -Gui
 ```
 
-- **`conhost.exe --headless`** starts PowerShell with a pseudo-console and no window. Without it, Windows creates a console window (or a Windows Terminal tab, if Terminal is the default) before PowerShell can hide it, so `-WindowStyle Hidden` alone flashes. `--headless` is the flag Windows uses internally for ConPTY; it exists on Windows 10 1809 and later. If `conhost.exe` is missing, the installer falls back to `-WindowStyle Hidden`.
+- `conhost.exe --headless` starts PowerShell with a pseudo-console and no window. Without it, Windows creates a console window (or a Windows Terminal tab, if Terminal is the default) before PowerShell can hide it, so `-WindowStyle Hidden` alone flashes. `--headless` is the flag Windows uses internally for ConPTY; it exists on Windows 10 1809 and later. If `conhost.exe` is missing, the installer falls back to `-WindowStyle Hidden`.
 - **Windows PowerShell 5.1**, not PowerShell 7: it ships with every Windows, so the menu works without anything else installed.
-- **`-STA`**: the Windows Forms clipboard API only works in a single-threaded apartment.
-- **`-ExecutionPolicy Bypass`** for this process only, so a downloaded script runs without changing the machine's policy.
-- **`"%1."`, with a trailing dot**: for a drive root, `%1` is `D:\`, and `"D:\"` on a command line means the backslash escapes the closing quote, so PowerShell receives a broken argument. `"D:\."` is safe; the script strips the dot again.
-- **`-Gui`**: with no console, errors would be invisible, so the script shows them in a message box instead.
+- `-STA`: the Windows Forms clipboard API only works in a single-threaded apartment.
+- `-ExecutionPolicy Bypass` for this process only, so a downloaded script runs without changing the machine's policy.
+- `"%1."`, with a trailing dot: for a drive root, `%1` is `D:\`, and `"D:\"` on a command line means the backslash escapes the closing quote, so PowerShell receives a broken argument. `"D:\."` is safe; the script strips the dot again.
+- `-Gui`: with no console, errors would be invisible, so the script shows them in a message box instead.
 
 ## Reading the clipboard
 
